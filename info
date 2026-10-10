@@ -1,0 +1,23 @@
+Command to run the server 
+
+npm run dev:http
+
+the server is ready when from the console you can see 
+
+openlibrary-mcp is listening on http://127.0.0.1:3000/mcp
+
+
+
+To check the server is running should be tested in the browser with the following url
+
+http://127.0.0.1:3000/health
+
+Should show {"status":"ok"}.
+
+To check a real response then this can be used 
+
+bash
+curl -X POST http://127.0.0.1:3000/mcp \
+  -H "Content-Type: application/json" \
+  -H "Accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
