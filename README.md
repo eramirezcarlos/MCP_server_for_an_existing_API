@@ -6,6 +6,22 @@ American Revolution" and it calls this server's tools to answer with real catalo
 
 Built with TypeScript and the official MCP SDK. No API key is needed.
 
+## What I built
+
+I designed and wrote this server to show how an existing REST API can be opened up to AI
+assistants through the Model Context Protocol, without changing the API itself:
+
+- **Three MCP tools** (`server.ts`) with Zod input validation and `readOnlyHint` annotations, so
+  any MCP client (Claude Desktop, Claude Code, Cursor) knows exactly what each tool does.
+- **A clean REST client** (`openlibrary.ts`) kept separate from the MCP code, which trims each
+  response to the fields a model needs.
+- **Two transports from one codebase**: stdio for local clients and Streamable HTTP for remote
+  ones, with host allow-listing for deployment.
+- **End-to-end tests** (11, on Node's test runner) that start the real server and talk to it with
+  a real MCP client over both stdio and HTTP, against a local stub of the API.
+
+**Stack:** TypeScript, Node.js, MCP SDK, Zod.
+
 ## How it works
 
 ```mermaid
